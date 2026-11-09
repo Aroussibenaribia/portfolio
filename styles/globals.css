@@ -1,0 +1,20 @@
+/* Tailwind Base, Components, and Utilities are applied here */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scroll behavior for all elements */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom focus styles */
+a:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Optional: Custom transitions for hover states */
+.transition-all {
+  transition: all 0.3s ease-in-out;
+}
