@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { IconGithub, IconLinkedin, IconMail, IconPhone } from "./Icons";
 
@@ -18,8 +19,16 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-400 flex items-center justify-center font-bold text-white text-xs">
-                AB
+              <div className="relative w-9 h-9 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-400 p-[1.5px] shrink-0">
+                <div className="relative w-full h-full rounded-[6.5px] overflow-hidden bg-[#090d16]">
+                  <Image
+                    src={PERSONAL_INFO.avatar}
+                    alt={PERSONAL_INFO.name}
+                    fill
+                    sizes="36px"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
               <span className="font-bold text-white text-base">
                 {PERSONAL_INFO.name}

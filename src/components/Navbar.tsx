@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { IconGithub, IconLinkedin, IconClose, IconDownload } from "./Icons";
 
@@ -59,8 +60,14 @@ export default function Navbar({ onOpenCV }: NavbarProps) {
           {/* Logo & Availability Status */}
           <a href="#hero" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 p-[2px] transition-transform duration-300 group-hover:scale-105">
-              <div className="w-full h-full bg-[#090d16] rounded-[10px] flex items-center justify-center font-bold text-white tracking-wider text-sm">
-                AB
+              <div className="relative w-full h-full bg-[#090d16] rounded-[10px] overflow-hidden">
+                <Image
+                  src={PERSONAL_INFO.avatar}
+                  alt={PERSONAL_INFO.name}
+                  fill
+                  sizes="40px"
+                  className="object-cover object-top"
+                />
               </div>
             </div>
             <div className="flex flex-col">

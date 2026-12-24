@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { IconGithub, IconLinkedin, IconTerminal, IconDownload, IconCheckCircle } from "./Icons";
 
@@ -37,14 +38,32 @@ export default function Hero({ onOpenCV, onSelectProject }: HeroProps) {
               <span>Available from <strong className="text-white">15 December</strong> · 6-Month Internship</span>
             </div>
 
-            {/* Main Headline */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
-                Hi, I&apos;m <span className="gradient-text-accent">{PERSONAL_INFO.name}</span>
-              </h1>
-              <p className="text-xl sm:text-2xl font-semibold text-slate-300">
-                Software Architecture Student & Full-Stack Developer
-              </p>
+            {/* Main Headline with Portrait */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div className="relative shrink-0 group">
+                <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 blur opacity-45 group-hover:opacity-75 transition duration-500" />
+                <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl p-[2px] bg-gradient-to-tr from-indigo-500 via-indigo-400 to-cyan-400 shadow-xl">
+                  <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-slate-100">
+                    <Image
+                      src={PERSONAL_INFO.avatar}
+                      alt={PERSONAL_INFO.name}
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 96px, 112px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+                  Hi, I&apos;m <span className="gradient-text-accent">{PERSONAL_INFO.name}</span>
+                </h1>
+                <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-slate-300">
+                  Software Architecture Student & Full-Stack Developer
+                </p>
+              </div>
             </div>
 
             {/* Description Paragraph */}

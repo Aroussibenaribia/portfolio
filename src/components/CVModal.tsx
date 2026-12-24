@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Image from "next/image";
 import { PERSONAL_INFO, EXPERIENCES } from "@/data/portfolioData";
 import { IconClose, IconDownload } from "./Icons";
 
@@ -70,26 +71,38 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
         <div className="overflow-y-auto p-6 sm:p-10 bg-white text-slate-900 font-sans space-y-6 printable-cv">
           
           {/* Header */}
-          <div className="border-b border-slate-300 pb-5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-slate-900">
-              {PERSONAL_INFO.name}
-            </h1>
-            <p className="text-sm font-semibold text-indigo-700 mt-1">
-              Software Engineering Student · Full-Stack Developer
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-2 font-medium">
-              <span>{PERSONAL_INFO.phone}</span>
-              <span>•</span>
-              <a href={`mailto:${PERSONAL_INFO.email}`} className="text-indigo-600 underline">
-                {PERSONAL_INFO.email}
-              </a>
-              <span>•</span>
-              <span>{PERSONAL_INFO.location}</span>
+          <div className="border-b border-slate-300 pb-5 flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-slate-900">
+                {PERSONAL_INFO.name}
+              </h1>
+              <p className="text-sm font-semibold text-indigo-700 mt-1">
+                Software Engineering Student · Full-Stack Developer
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-2 font-medium">
+                <span>{PERSONAL_INFO.phone}</span>
+                <span>•</span>
+                <a href={`mailto:${PERSONAL_INFO.email}`} className="text-indigo-600 underline">
+                  {PERSONAL_INFO.email}
+                </a>
+                <span>•</span>
+                <span>{PERSONAL_INFO.location}</span>
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-1">
+                <span>GitHub: <a href={PERSONAL_INFO.github} className="text-indigo-600 underline">{PERSONAL_INFO.github}</a></span>
+                <span>•</span>
+                <span>LinkedIn: <a href={PERSONAL_INFO.linkedin} className="text-indigo-600 underline">{PERSONAL_INFO.linkedin}</a></span>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mt-1">
-              <span>GitHub: <a href={PERSONAL_INFO.github} className="text-indigo-600 underline">{PERSONAL_INFO.github}</a></span>
-              <span>•</span>
-              <span>LinkedIn: <a href={PERSONAL_INFO.linkedin} className="text-indigo-600 underline">{PERSONAL_INFO.linkedin}</a></span>
+
+            <div className="relative w-20 h-24 rounded-lg overflow-hidden border border-slate-300 shrink-0 hidden sm:block">
+              <Image
+                src={PERSONAL_INFO.avatar}
+                alt={PERSONAL_INFO.name}
+                fill
+                sizes="80px"
+                className="object-cover object-top"
+              />
             </div>
           </div>
 

@@ -67,7 +67,7 @@ export const PERSONAL_INFO = {
   phone: "+216 53 421 050",
   github: "https://github.com/Aroussibenaribia",
   linkedin: "https://www.linkedin.com/in/aroussi-benaribia/",
-  avatar: "https://avatars.githubusercontent.com/u/109491354?v=4",
+  avatar: "/profile.jpg",
   bio: "Software engineering student at ESPRIT graduating in 2027, backed by hands-on development experience across six internships. Specializing in resilient Spring Boot microservices, Angular, Flutter mobile systems, automated pre-production audit tooling, and end-to-end CI/CD delivery pipelines.",
   objective: "Seeking an impactful 6-month graduation internship in Full-Stack Engineering, DevOps, and Secure Software Delivery starting December 15."
 };
