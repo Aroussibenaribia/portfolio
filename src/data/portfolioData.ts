@@ -47,6 +47,16 @@ export interface SkillCategory {
   skills: { name: string; level: number; note?: string }[];
 }
 
+export interface Achievement {
+  title: string;
+  organization: string;
+  location: string;
+  badge: string;
+  description: string;
+  url?: string;
+  linkLabel?: string;
+}
+
 export const PERSONAL_INFO = {
   name: "Aroussi Ben Aribia",
   role: "Software Engineering Student & Full-Stack Developer",
@@ -469,7 +479,23 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   }
 ];
 
-export const ACHIEVEMENTS = [
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    title: "Hedera Certifications: HCDA, HBF & HCF",
+    organization: "Hedera",
+    location: "Nov. 20, 2026",
+    badge: "3 Certifications",
+    description: "Earned three official Hedera certifications: Hedera Certified Developer Associate (HCDA), Hedera Business Foundation (HBF), and Hedera Certified Foundation (HCF)."
+  },
+  {
+    title: "AWS Academy Graduate – Cloud Foundations",
+    organization: "Amazon Web Services (AWS Academy)",
+    location: "Nov. 5, 2026 · 20h Badge",
+    badge: "Cloud Badge",
+    description: "Completed the 20-hour AWS Academy Cloud Foundations course covering core AWS cloud concepts, services, security, architecture, pricing, and support.",
+    url: "https://www.credly.com/go/A1bQuodZ",
+    linkLabel: "Verify badge on Credly"
+  },
   {
     title: "Participant, Erasmus+ YSCI International Hackathon",
     organization: "IT Business School x Euro-Med EVE Tunisie",
@@ -489,7 +515,7 @@ export const ACHIEVEMENTS = [
     organization: "Cisco Networking Academy",
     location: "Tunisia",
     badge: "Infrastructure",
-    description: "Comprehensive training in networking fundamentals, IPv4/IPv6 addressing, subnetting, switching, and routing protocols."
+    description: "Comprehensive training in networking fundamentals, IPv4/IPv6 addressing, subnetting, VLANs, switching, and routing protocols."
   },
   {
     title: "Huawei Cloud Computing Fundamentals (Completed)",

@@ -6,8 +6,15 @@ import { IconMapPin, IconCopy, IconCheckCircle, IconGithub, IconLinkedin, IconSp
 
 export default function ContactSection() {
   const [copiedType, setCopiedType] = useState<string | null>(null);
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    website: "", // honeypot
+  });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState<string>("");
 
   const copyToClipboard = (text: string, type: string) => {
     navigator.clipboard.writeText(text);
@@ -15,28 +22,63 @@ export default function ContactSection() {
     setTimeout(() => setCopiedType(null), 2500);
   };
 
+  const buildMailtoHref = () => {
+    const subject = formData.subject.trim() || `Portfolio inquiry from ${formData.name.trim() || "a visitor"}`;
+    const body = [
+      formData.message.trim(),
+      "",
+      formData.name.trim() ? `From: ${formData.name.trim()}` : "",
+      formData.email.trim() ? `Reply-to: ${formData.email.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    return `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setStatus("error");
+      setFeedback("Please fill in your name, email, and message.");
+      return;
+    }
 
     setStatus("submitting");
+    setFeedback("");
 
     try {
-      // Attempt backend post if running, otherwise simulate smooth instant success
-      await fetch("http://localhost:5000/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
-      }).catch(() => null);
+      });
 
-      setTimeout(() => {
-        setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setStatus("idle"), 4000);
-      }, 700);
-    } catch {
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setStatus("error");
+        setFeedback(
+          typeof data.error === "string"
+            ? data.error
+            : "Could not send your message right now. Please try again or email directly."
+        );
+        return;
+      }
+
       setStatus("success");
-      setTimeout(() => setStatus("idle"), 4000);
+      setFeedback(
+        typeof data.message === "string"
+          ? data.message
+          : "Message sent successfully! Thank you for reaching out."
+      );
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
+      setTimeout(() => {
+        setStatus("idle");
+        setFeedback("");
+      }, 6000);
+    } catch {
+      setStatus("error");
+      setFeedback("Network error while sending your message. Please try again or use your email app below.");
     }
   };
 
@@ -190,10 +232,26 @@ export default function ContactSection() {
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Hidden honeypot field for spam protection */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Your Name *</label>
+                  <label htmlFor="contact-name" className="text-xs font-semibold text-slate-300">Your Name *</label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
                     required
                     placeholder="e.g. Sarah Jenkins"
@@ -203,8 +261,10 @@ export default function ContactSection() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300">Your Email *</label>
+                  <label htmlFor="contact-email" className="text-xs font-semibold text-slate-300">Your Email *</label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
                     required
                     placeholder="e.g. s.jenkins@company.com"
@@ -216,8 +276,10 @@ export default function ContactSection() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Subject</label>
+                <label htmlFor="contact-subject" className="text-xs font-semibold text-slate-300">Subject</label>
                 <input
+                  id="contact-subject"
+                  name="subject"
                   type="text"
                   placeholder="e.g. 6-Month Full-Stack / DevOps Internship Proposal"
                   value={formData.subject}
@@ -227,8 +289,10 @@ export default function ContactSection() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Message *</label>
+                <label htmlFor="contact-message" className="text-xs font-semibold text-slate-300">Message *</label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
                   rows={4}
                   placeholder="Hello Aroussi, we reviewed your projects and would love to discuss an internship opportunity..."
@@ -238,22 +302,41 @@ export default function ContactSection() {
                 />
               </div>
 
+              {status === "success" && feedback && (
+                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-start gap-2">
+                  <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                  <span>{feedback}</span>
+                </div>
+              )}
+
+              {status === "error" && feedback && (
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm space-y-2.5">
+                  <p>{feedback}</p>
+                  <a
+                    href={buildMailtoHref()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/10 transition-colors"
+                  >
+                    Open in Email App →
+                  </a>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all hover:scale-[1.01] flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all hover:scale-[1.01] flex items-center justify-center gap-2"
               >
                 {status === "submitting" ? (
                   <span>Sending message...</span>
                 ) : status === "success" ? (
                   <>
                     <IconCheckCircle className="w-4 h-4 text-emerald-300" />
-                    <span>Message Sent Successfully!</span>
+                    <span>Message Sent!</span>
                   </>
                 ) : (
                   <>
                     <IconSparkles className="w-4 h-4" />
-                    <span>Transmit Message</span>
+                    <span>Send Message</span>
                   </>
                 )}
               </button>

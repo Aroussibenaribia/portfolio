@@ -2,7 +2,7 @@
 
 import React from "react";
 import { EDUCATION, ACHIEVEMENTS } from "@/data/portfolioData";
-import { IconGraduation, IconTrophy, IconCalendar, IconMapPin } from "./Icons";
+import { IconGraduation, IconTrophy, IconCalendar, IconMapPin, IconExternalLink } from "./Icons";
 
 export default function EducationSection() {
   return (
@@ -123,6 +123,18 @@ export default function EducationSection() {
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {item.description}
                   </p>
+
+                  {item.url && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors pt-1"
+                    >
+                      <span>{item.linkLabel || "Verify credential"}</span>
+                      <IconExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               ))}
             </div>

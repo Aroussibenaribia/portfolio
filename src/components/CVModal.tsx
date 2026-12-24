@@ -198,7 +198,19 @@ export default function CVModal({ isOpen, onClose }: CVModalProps) {
               Training & Certifications
             </h2>
             <ul className="list-disc list-inside space-y-0.5 text-slate-700">
-              <li><strong>Cisco CCNA training:</strong> networking fundamentals, IP addressing and subnetting, routing and switching.</li>
+              <li><strong>Hedera certifications (20 Nov. 2026):</strong> HCDA (Certified Developer Associate), HBF (Business Foundation), HCF (Certified Foundation).</li>
+              <li>
+                <strong>AWS Academy Graduate – Cloud Foundations</strong> (badge, 20 h — 5 Nov. 2026) ·{" "}
+                <a
+                  href="https://www.credly.com/go/A1bQuodZ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-600 underline"
+                >
+                  credly.com/go/A1bQuodZ
+                </a>
+              </li>
+              <li><strong>Cisco CCNA training:</strong> networking fundamentals, IP addressing and subnetting, routing and switching, VLAN.</li>
               <li><strong>Huawei Cloud training:</strong> cloud computing fundamentals.</li>
             </ul>
           </div>
